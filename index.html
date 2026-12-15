@@ -275,6 +275,19 @@ footer a{color:var(--gold2)}
 .fixed a{display:block;text-align:center;text-decoration:none;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;padding:18px;color:#1c1508;background:linear-gradient(135deg,#a9822f,#e8cf8f 48%,#b98f36);border:1px solid #f0dda6;box-shadow:0 18px 42px #000b}
 @media(min-width:860px){.fixed{display:none}footer{padding-bottom:56px}}
 @media(max-width:640px){section{padding:72px 0}.seal-top{width:80px;height:80px;margin-bottom:18px}.seal-top span{font-size:22px}.hero .lead{font-size:17px;margin:16px auto 24px}.trust{margin-top:26px;padding-bottom:64px}.hero-in{padding-bottom:34px}.duo{grid-template-columns:1fr}.pack.featured{transform:none}.hero-in{padding-top:90px}form{padding:36px 24px}}
+
+/* CHECKOUT */
+.checkout{border:1px solid #c9a24b88;background:#12100d99;padding:28px 24px;text-align:center;position:relative;z-index:1}
+.checkout h3{font-size:24px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.checkout .valor{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--gold2)}
+.checkout p{color:#e7dcc2}
+.checkout img.qr{width:240px;max-width:80%;height:auto;aspect-ratio:1/1;background:#fff;padding:10px;margin:14px auto;display:block}
+.codigo{word-break:break-all;background:#00000066;border:1px solid #c9a24b44;padding:12px;font-size:13px;color:#e7dcc2;margin:10px 0}
+.copybtn,.cardbtn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;cursor:pointer;font:inherit;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;padding:15px 18px;margin-top:10px}
+.copybtn{background:transparent;color:var(--gold2);border:1px solid #c9a24b99}
+.cardbtn{color:#1c1508;background:linear-gradient(135deg,#a9822f,#e8cf8f 48%,#b98f36);border:1px solid #f0dda6}
+.cardbtn.disabled{opacity:.55;pointer-events:none}
+.checkout .nota{font-size:14px;color:var(--mut)}
 </style></head><body>
 
 <header class="hero">
@@ -362,28 +375,65 @@ footer a{color:var(--gold2)}
 <label>Seu WhatsApp<input name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(71) 99999-9999"></label>
 <label>Data do casamento<input name="data_casamento" type="date" required></label>
 <label>Pacote escolhido<select name="pacote" id="pacote" required><option value="">Escolha um pacote</option><option>Essencial R$ 99</option><option>Completo R$ 150</option><option>Premium R$ 200</option></select></label>
+
+<label>Forma de pagamento<select name="forma_pagamento" id="formaPagamento" required><option value="Pix">Pix</option><option value="Cartão">Cartão de crédito</option></select></label>
+<div class="checkout" id="checkoutBox">
+<h3>Pagamento do pacote</h3>
+<div class="valor" id="checkoutValor">Escolha um pacote</div>
+<p id="checkoutTexto">Escolha o pacote acima para ver o QR code Pix do valor exato.</p>
+<img class="qr" id="pixQr" alt="QR code Pix do pacote escolhido" width="640" height="640" style="display:none">
+<p class="nota">Pix copia e cola:</p>
+<div class="codigo" id="pixCodigo">Selecione um pacote</div>
+<button class="copybtn" type="button" id="copiarPix">Copiar código Pix</button>
+<p class="nota">Prefere digitar a chave Pix (CNPJ):</p>
+<div class="codigo" id="pixChave">65.126.925/0001-29</div>
+<button class="copybtn" type="button" id="copiarChave">Copiar chave Pix</button>
+<a class="cardbtn disabled" id="botaoCartao" href="#" target="_blank" rel="noopener">Pagar no cartão</a>
+<p class="nota" id="cartaoNota">Para pagar no cartão, envie a encomenda e peça o link de pagamento pelo email oneub.digital@gmail.com.</p>
+<p class="nota">Depois de pagar, envie o formulário abaixo para a gente começar o convite de vocês.</p>
+</div>
 <div class="msg ok" id="okMsg">Pedido recebido! Obrigada pela confiança. Vamos responder no seu email com os próximos passos para criar o convite de vocês.</div>
-<div class="msg err" id="errMsg">Ops, o envio não completou agora. Confira sua internet e toque no botão de novo. Se preferir, escreva para oneub.educacao@gmail.com.</div>
+<div class="msg err" id="errMsg">Ops, o envio não completou agora. Confira sua internet e toque no botão de novo. Se preferir, escreva para oneub.digital@gmail.com.</div>
 <button class="cta" type="submit" id="sendBtn">Enviar minha encomenda</button>
 </form>
 <div style="margin-top:56px">
 <details><summary>Em quanto tempo fica pronto?</summary><p>Depois que recebemos fotos e informações, o convite fica pronto em poucos dias, com tempo para você aprovar e pedir ajustes antes de enviar.</p></details>
 <details><summary>Posso pedir mudanças depois de ver?</summary><p>Pode. Você testa no seu celular, aponta o que quer ajustar e a gente acerta antes da entrega final.</p></details>
-<details><summary>Como pago?</summary><p>Combinamos por email depois da encomenda, com Pix ou cartão. O pagamento é único, sem mensalidade para manter o convite no ar até o casamento. Os convidados são ilimitados e não há custo por convidado.</p></details>
+<details><summary>Como pago?</summary><p>Você paga aqui na página por Pix, com QR code do valor do pacote, ou no cartão pelo link de pagamento. O pagamento é único, sem mensalidade para manter o convite no ar até o casamento. Os convidados são ilimitados e não há custo por convidado.</p></details>
 </div>
 </div></section>
 
 <footer><div class="wrap"><p class="script">Convite digital personalizado</p>
 <div class="orn center"><i></i></div>
-<p style="color:var(--mut)">Fale conosco: <a href="mailto:oneub.educacao@gmail.com">oneub.educacao@gmail.com</a></p></div></footer>
+<p style="color:var(--mut)">Fale conosco: <a href="mailto:oneub.digital@gmail.com">oneub.digital@gmail.com</a></p></div></footer>
 <div class="fixed"><a href="#pacotes">Ver pacotes a partir de R$ 99</a></div>
 <script>
+
+const PACKS={"Essencial R$ 99": {"valor": 99, "pix": "00020126360014br.gov.bcb.pix011465126925000129520400005303986540599.005802BR5913ONEUB DIGITAL6013LAURO FREITAS62070503***63041E4D", "qr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAagAAAGoAQAAAAA7yUxtAAAC2ElEQVR42u1cy27EQAiz+v//TLXZwZjk0GpbCQ7erpJNlOlhLMDmEcQnH3iVV3nV71bh/XmdrzvXL+Q/fF1exwCfjC988vGqv68qXA4s5x4OSAfS9x1eew9H8VIsEMeakKZ1vtfVedJ7uACvPAYigToQphkar132RbPKWJVx8Zif8doUv8rnKUwAQ5jj1w68kh/+/Gd+uACvLgiU20Ocoj5pvKbjVyRIiGZJUDpPn2m8VtiXwBelvjqpf5uh93ASLyKhuQxh9aSP+aDxGscr6d+JW+UfgSbAwnx+gz/srpBSSwAUd2m8hvl8iOwCSoQxgVhQwfprg/4KKrAoo2qZ4HKTjl/z9kWbEoIf0DxUVl5sX/Pxi1qLxkb2AYJIBW37mtbLmtpANOLROD+Fs/dwOH6pobG2wjy9FJztDzf4Q2Y4QrPx5I5y5fzGCr0sud0iijQsMvmkjN7D+fxGAiO4FV6aVzReK/ghbyj5YDRrKXvjNR2/UDUusaVSXWJ/5hsL+HxVkDtLbG2KrDMbr1n7ojjWfhsptOgP47UAL8YmtEYNphVbPHP8WmFfUj+GtGFrM6L7AXbEL0h9GdHCmnSxMRlivKbxQkvNP8JZzUE4f7jGvhBtJgXdqMQZGq95vGSqQbk9CiKpZhqvHfGrkoYyXVSdHFJy9h5O4nVoYnXMy00himJk3sNZvKKOMklU0Ux6AozXBr1cw0KSgmKbqA4YmR/u0V/aaXjr1G5NpMZrFq9oYw5tCgzShs1ai/Ea9YeINlepKlnm9fTsPRzFqw2kRCjLAAWZjlh6D+f54S0fJWQE7e0btq95figkMVpUQ7RvmG8s0cto+XfJceh7AegWvYfD/LBSuzyJ8noQDu/hrP4SZSxDlU8VBvdH7cFLJrzQOm80peh6yh68Wtu1Tumhj0QYrxXxK+6pQ87y3VO+xmsHPyzlDHlPgHhH928s0l9+e6dXedU/r/oGWB0YQrWdqnwAAAAASUVORK5CYII=", "cartao": ""}, "Completo R$ 150": {"valor": 150, "pix": "00020126360014br.gov.bcb.pix0114651269250001295204000053039865406150.005802BR5913ONEUB DIGITAL6013LAURO FREITAS62070503***6304620C", "qr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAagAAAGoAQAAAAA7yUxtAAAC0klEQVR42u1c0WokMQwT9///rMJuYsmzBz16BftB01K2M5M+RMiWZafgTy5kVVZl1b+twvt6/QHo99fH1xvAebXu/8FPrqz6/1W4QL/Q4BsyFDS4T/1z8BrG640F3gQrotlTHBDv4+zhArx4frKC4IHuhEkGr538clJdlkExM3jtyF+WvKigSNEt+WsHXuLSd1/Rhwvw+tD2h2g3OLp4PFf2cDYeNrIRXmuVvDfFEbxm+XVExlGELVOxR8pDvOzhaP463zyEwtMxMY2Y/LVEz7MDpUd1XywMXsN4VbRTjewREKbzGX5N5y8DopJWWYYQaNf6CF7TeF3QLCwC5Uld2M4r4deCeHjhEuGuuEfVyvIUs4fD/FJAlM0rfrF7HMFr3N+oWHcjHsrsBZt+RPyN8foL3XAyjWGeoXyQ4DUcD0uqV5sS7snbzejDHX6Uq3f3pExsWF4LXsPx0PxD9s5/nwtg4uEKveFU86wl6eG4Bq95fagml/WS8dkRi3+4wo+S4GAT+G24Lf7hnnhoHq8JepvraBMd2cNxP+qZrjyD2Tvxo9bwS3O8/IslD8SP2qPnr4NId3o1Q1rGfPqVG+Jh1cI1y+slsouNw8Ts4Wz+qlgnSWhziXabiYcb+IVy4c2Mgh0iYmtBB695vPCpN1SK1VGI+Bs7/I0+5KtYSJsXYPyNPfwyBUgb6L1KA23gN3gN+1GtxeXGb5P9mkLMHg7Hw96cJFv/Uq1mpv+1Jn+hN7yk6uvQniZysofD8bD3/psWbJ5U5uc34PWw5/2UA2R36ERz8BrVh5ahVBab+/GQh+HXjvqrYMOj48yPGjp7OMsvMefzfEqf0g6/NtTLZhQCJurVwfTp3uA1jJfpdzRDyuQGvW7OHq7Ay87l+ShH64BlHmALXnz8axvNrwGteg5eK/KXM6pN3HgzLHpjkT4knVfKYGVQxY9aVH/lv3dmVVb98qovPIHaceePOfgAAAAASUVORK5CYII=", "cartao": ""}, "Premium R$ 200": {"valor": 200, "pix": "00020126360014br.gov.bcb.pix0114651269250001295204000053039865406200.005802BR5913ONEUB DIGITAL6013LAURO FREITAS62070503***6304FEED", "qr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAagAAAGoAQAAAAA7yUxtAAAC2klEQVR42u2cwU7tMAxER/z/Pw9Sk9jjFCEESPZi7lvQd2lY5Mj2eOIW/M0HXuVVXvWzVVif5w8g//9cPnes633xXH/gNx+v+vsqHNDgIQZBs76jXtO8unktFghcK9BQ0HHfA/MawkvQbHo74naapHkNiy8IlCC37gFpXrPq10mDWsuyuIF0/ZrBS7Pg9/+sDwfwEm2fXxTxsRNhfryHvfmwBJtKjyULQRTFYV698bXBaOWKmlYz5Q4872FvPsQRGjuuLsdENKLrVz+v/LG7rUQUuTB/7/gaoDdS/R0ZfzrmnRGPv7GAeQ9b4ytMDG2PEVVNbMV9t/ewNx+G34sQ8Tuq0u44PN0vT9DzKhIzG0aAQfmZV3s+FAFIMaOO5Kgeh3kN0BvM1pjRN0cEFv1oXs35EFd8pcY4yKBH0ebV3n8RLO0W1JM/Z5dpengP23mpfE9PSsSG1DXz6q1fYnNAGjGNLT3GNK9uXiIswo+PwpUYQ3F4D3v1Yc6rFR2olPIe16/2/ksER1jyx5wCygm069eg+JJOS4xF/QbWh0P6LxSZeA+MMjsxx9eEfKgjHF9Z8oD9qDG8mKFT6TAyY45mOx+298vUNiymses5poxvmFd3/WI0ygkQ6nkAOmDvPezlJVNSeqySM4mi5R1f7bwowr52y/moCvX5B+9hb/91PcDHVImoc7/2N6b0y3jJekmG5QE+x1dzPixHXKBkxvs2640RvC6hcQyNGBGQsxb7hyP8DX1wOSIN11RiEvUeNvsb2XdVqz4MD2mjzavd33gdcF1PrVyTUubVXL/IV1us7gdQHHzzGtF/BbbMf+8TZ/sbM/QhUMZ7wSvY8jzT8dXvR7FMjcbhCXLgRqd7zauZFyDP/5P6BqK07bVv9h5O4CWmFOrrpICq872HA3hRowwq74HSPZvXiPpFlNcC1Jc8oNQ47+EQfahxlRUMxZUyrxn9l9/e6VVe9c+rPgFiYsiDpPwI0gAAAABJRU5ErkJggg==", "cartao": ""}};
+function atualizarCheckout(){
+  const nome=document.getElementById('pacote').value; const pack=PACKS[nome];
+  const qr=document.getElementById('pixQr'), cod=document.getElementById('pixCodigo'), val=document.getElementById('checkoutValor'), txt=document.getElementById('checkoutTexto'), btn=document.getElementById('botaoCartao'), nota=document.getElementById('cartaoNota');
+  if(!pack){val.textContent='Escolha um pacote';txt.textContent='Escolha o pacote acima para ver o QR code Pix do valor exato.';qr.style.display='none';cod.textContent='Selecione um pacote';btn.classList.add('disabled');btn.href='#';return;}
+  val.textContent='R$ '+pack.valor.toFixed(2).replace('.',',');
+  txt.textContent='Aponte a câmera do aplicativo do seu banco para o QR code Pix do pacote '+nome+'.';
+  qr.src=pack.qr; qr.style.display='block'; cod.textContent=pack.pix;
+  if(pack.cartao){btn.href=pack.cartao;btn.classList.remove('disabled');nota.textContent='No cartão, o pagamento é feito com segurança na página da InfinitePay.';}
+  else{btn.href='#';btn.classList.add('disabled');nota.textContent='Para pagar no cartão, envie a encomenda e peça o link de pagamento pelo email oneub.digital@gmail.com.';}
+}
+document.getElementById('pacote').addEventListener('change',atualizarCheckout);
+document.querySelectorAll('[data-pack]').forEach(a=>a.addEventListener('click',()=>setTimeout(atualizarCheckout,0)));
+function copiar(id,btn){const el=document.getElementById(id);const t=el.textContent.trim();const done=()=>{const o=btn.textContent;btn.textContent='Copiado!';setTimeout(()=>btn.textContent=o,2000);};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>{});}else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}}
+document.getElementById('copiarPix').addEventListener('click',function(){copiar('pixCodigo',this);});
+document.getElementById('copiarChave').addEventListener('click',function(){copiar('pixChave',this);});
+atualizarCheckout();
+
 document.querySelectorAll('[data-pack]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('pacote').value=a.dataset.pack;}));
 const form=document.getElementById('orderForm');
 form.addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('sendBtn');btn.disabled=true;btn.textContent='Enviando...';
 document.getElementById('okMsg').style.display='none';document.getElementById('errMsg').style.display='none';
 const data=Object.fromEntries(new FormData(form).entries());data._subject='Nova encomenda de convite personalizado';data._template='table';
-try{const r=await fetch('https://formsubmit.co/ajax/oneub.educacao@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+try{const r=await fetch('https://formsubmit.co/ajax/oneub.digital@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
 const j=await r.json().catch(()=>({}));
 if(r.ok&&(j.success==='true'||j.success===true)){document.getElementById('okMsg').style.display='block';form.reset();}
 else{document.getElementById('errMsg').style.display='block';}}
